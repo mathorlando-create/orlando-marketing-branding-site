@@ -1,0 +1,32 @@
+/* Faixa de clientes em carrossel: rolagem nativa com snap (arrastar no celular),
+   setas e pontos de página; avança sozinho a cada 4,5 s, pausa ao interagir e
+   fica parado para quem pede menos movimento. Sem JS, vira uma faixa rolável. */
+.trust-carousel { --per-view: 6; position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-2); }
+.trust-viewport { grid-column: 2; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; border-radius: var(--radius); }
+.trust-viewport::-webkit-scrollbar { display: none; }
+.trust-viewport:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.trust-carousel .trust-logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; justify-content: flex-start; gap: 0; }
+.trust-item { flex: 0 0 calc(100% / var(--per-view)); min-height: 64px; display: flex; align-items: center; justify-content: center; padding: 0 var(--space-2); box-sizing: border-box; scroll-snap-align: start; }
+.trust-carousel .trust-logos img { height: auto; width: auto; max-height: 32px; max-width: 100%; object-fit: contain; }
+.trust-carousel .trust-logos img.is-tall { max-height: 42px; }
+.trust-carousel .trust-logos img.is-wide { max-height: 24px; }
+.trust-arrow {
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(7,26,31,0.16); background: transparent;
+  color: var(--surface-dark); display: inline-flex; align-items: center; justify-content: center; font-size: 1.15rem; cursor: pointer;
+  transition: background var(--motion-fast, 0.15s) ease, border-color var(--motion-fast, 0.15s) ease, opacity 0.15s ease;
+}
+.trust-arrow[hidden] { display: inline-flex; visibility: hidden; }
+.trust-prev { grid-column: 1; grid-row: 1; }
+.trust-next { grid-column: 3; grid-row: 1; }
+.trust-arrow:hover { background: rgba(2,206,195,0.12); border-color: var(--accent); }
+.trust-arrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.trust-arrow:disabled { opacity: 0.35; cursor: default; background: transparent; border-color: rgba(7,26,31,0.16); }
+.trust-dots { grid-column: 1 / -1; display: flex; justify-content: center; gap: 4px; margin-top: var(--space-1); }
+.trust-dots[hidden] { display: none; }
+.trust-dot { width: 28px; height: 28px; padding: 0; border: 0; background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.trust-dot::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: rgba(7,26,31,0.22); transition: width 0.2s ease, background 0.2s ease; }
+.trust-dot[aria-current="true"]::before { width: 22px; background: var(--accent); }
+.trust-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-radius: 6px; }
+@media (max-width: 1099px) { .trust-carousel { --per-view: 4; } }
+@media (max-width: 759px) { .trust-carousel { --per-view: 3; gap: var(--space-1); } .trust-arrow { width: 36px; height: 36px; } }
+@media (max-width: 479px) { .trust-carousel { --per-view: 2; } .trust-item { min-height: 64px; } }
