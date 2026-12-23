@@ -340,6 +340,8 @@ footer{background:var(--ink);border-top:1px solid var(--line-dark);padding:56px 
    Enquanto estiver vazio, os botões levam para a seção "Como funciona". */
 window.MASTERCLASS_CHECKOUT_URL = "https://pay.kiwify.com.br/z0bUdbM";
 (function(){var u=window.MASTERCLASS_CHECKOUT_URL;if(!u)return;
+/* Leva a origem da visita (utm_*) até o checkout, para a Kiwify mostrar de qual anúncio veio a venda. */
+try{var o=new URLSearchParams(location.search),d=new URL(u);["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){var v=o.get(k);if(v)d.searchParams.set(k,v);});u=d.toString();}catch(e){}
 Array.prototype.forEach.call(document.querySelectorAll(".js-checkout"),function(a){a.href=u;a.rel="noopener";});})();
 </script>
 <script src="../assets/js/config.js"></script>
